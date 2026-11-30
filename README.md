@@ -72,7 +72,122 @@ For hardware implementation, Android sends control commands to Raspberry Pi thro
 13. Repeat the process for other appliances.
 14. Stop.
 
+## PROGRAM
+# PROGRAM
+XML
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/tvLight"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Light Status: OFF"
+        android:textSize="18sp"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnLight"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="LIGHT ON"
+        android:layout_marginBottom="24dp" />
+
+    <TextView
+        android:id="@+id/tvFan"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Fan Status: OFF"
+        android:textSize="18sp"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnFan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="FAN ON"
+        android:layout_marginBottom="24dp" />
+
+    <TextView
+        android:id="@+id/tvMotor"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Motor Status: OFF"
+        android:textSize="18sp"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnMotor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="MOTOR ON" />
+
+</LinearLayout>
+
+KT
+package com.example.smarthomeappliancemonitoringandcontrol
+
+import android.app.Activity
+import android.os.Bundle
+import android.widget.Button
+import android.widget.TextView
+
+## class MainActivity : Activity() {
+    private var btnLight: Button? = null
+    private var btnFan: Button? = null
+    private var btnMotor: Button? = null
+
+    private var tvLight: TextView? = null
+    private var tvFan: TextView? = null
+    private var tvMotor: TextView? = null
+
+    private var light: Boolean = false
+    private var fan: Boolean = false
+    private var motor: Boolean = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        btnLight = findViewById(R.id.btnLight)
+        btnFan = findViewById(R.id.btnFan)
+        btnMotor = findViewById(R.id.btnMotor)
+
+        tvLight = findViewById(R.id.tvLight)
+        tvFan = findViewById(R.id.tvFan)
+        tvMotor = findViewById(R.id.tvMotor)
+
+        btnLight?.setOnClickListener {
+            light = !light
+            tvLight?.text = "Light Status: " + if (light) "ON" else "OFF"
+            btnLight?.text = if (light) "LIGHT OFF" else "LIGHT ON"
+        }
+
+        btnFan?.setOnClickListener {
+            fan = !fan
+            tvFan?.text = "Fan Status: " + if (fan) "ON" else "OFF"
+            btnFan?.text = if (fan) "FAN OFF" else "FAN ON"
+        }
+
+        btnMotor?.setOnClickListener {
+            motor = !motor
+            tvMotor?.text = "Motor Status: " + if (motor) "ON" else "OFF"
+            btnMotor?.text = if (motor) "MOTOR OFF" else "MOTOR ON"
+        }
+    }
+}
+
 ## 6. EXPECTED OUTPUT
+<img width="1607" height="701" alt="image" src="https://github.com/user-attachments/assets/7dccd18d-0788-468f-b499-7c701952cf31" />
+
 
 **SMART HOME APPLIANCE MONITORING AND CONTROL SYSTEM**
 
