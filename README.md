@@ -140,7 +140,8 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 
-## class MainActivity : Activity() {
+## class MainActivity : Activity()
+{
     private var btnLight: Button? = null
     private var btnFan: Button? = null
     private var btnMotor: Button? = null
